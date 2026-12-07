@@ -1,0 +1,56 @@
+/* ============================================================
+ * 主题扩展样式：卡片盒子模式 / 全局圆角
+ * 由 <html> 上的 kma-card--* 类驱动（见 pinia/modules/theme.js）
+ * ============================================================ */
+
+/* ---------- 顶栏 / 标签栏配色与阴影默认值（按明暗自适应，可被内联变量覆盖） ---------- */
+:root {
+  --kma-header-bg: #ffffff;
+  --kma-header-shadow: 0 1px 0 rgba(0, 0, 0, 0.06), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --kma-tabs-bg: #ffffff;
+  --kma-tabs-shadow: 0 1px 2px rgba(0, 21, 41, 0.08);
+}
+
+html.dark {
+  --kma-header-bg: rgb(15, 23, 42);
+  --kma-header-shadow: 0 1px 0 rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.35);
+  --kma-tabs-bg: rgb(15, 23, 42);
+  --kma-tabs-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- 卡片盒子模式：作用于 ElCard / KmaCard / 各类盒子容器 / 警告条 ---------- */
+.kma-card--border {
+  .el-card,
+  .kma-card,
+  .kma-form-box,
+  .kma-search-box,
+  .kma-table-box,
+  .kma-warning-bar {
+    border: 1px solid var(--el-border-color-light) !important;
+    box-shadow: none !important;
+  }
+}
+
+.kma-card--shadow {
+  .el-card,
+  .kma-card,
+  .kma-form-box,
+  .kma-search-box,
+  .kma-table-box,
+  .kma-warning-bar {
+    border-color: transparent !important;
+    box-shadow:
+      0 1px 2px rgba(0, 0, 0, 0.04),
+      0 6px 18px rgba(0, 0, 0, 0.06) !important;
+  }
+}
+
+/* 全局圆角：卡片与各类盒子容器统一跟随 --kma-radius */
+.el-card,
+.kma-card,
+.kma-form-box,
+.kma-search-box,
+.kma-table-box,
+.kma-warning-bar {
+  border-radius: var(--kma-radius, 0.75rem);
+}
