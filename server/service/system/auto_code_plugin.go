@@ -474,7 +474,7 @@ func suppressSubPluginSelfRegistration(path string) error {
 		return err
 	}
 	registryAliases := map[string]bool{}
-	registryPath := fmt.Sprintf("%s/utils/plugin/v2", strings.TrimSpace(global.KMA_CONFIG.AutoCode.Module))
+	registryPath := fmt.Sprintf("%s/pkg/plugin/v2", strings.TrimSpace(global.KMA_CONFIG.AutoCode.Module))
 	for _, spec := range astFile.Imports {
 		importPath, err := strconv.Unquote(spec.Path.Value)
 		if err != nil {

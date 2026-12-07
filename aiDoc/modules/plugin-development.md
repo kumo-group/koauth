@@ -65,7 +65,7 @@
 
 `plugin.go` 至少要承担以下职责：
 
-- 实现 v2 插件接口 `interfaces.Plugin`（`server/utils/plugin/v2`，只有一个 `Register(group *gin.Engine)` 方法）
+- 实现 v2 插件接口 `interfaces.Plugin`（`server/pkg/plugin/v2`，只有一个 `Register(group *gin.Engine)` 方法）
 - 在 `init()` 中调用 `interfaces.Register(Plugin)` 完成自注册
 - 在 `Register` 中完成路由挂载，并按需调度 `initialize` 包的 `Gorm / Api / Menu / Dictionary / Viper` 初始化
 

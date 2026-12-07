@@ -3,7 +3,7 @@ package {{ .Package }}
 import (
 	"context"
 	"{{.Module}}/plugin/{{ .Package }}/initialize"
-	interfaces "{{.Module}}/utils/plugin/v2"
+	interfaces "{{.Module}}/pkg/plugin/v2"
 	"github.com/gin-gonic/gin"
 )
 
