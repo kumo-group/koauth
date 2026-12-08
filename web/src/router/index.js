@@ -3,7 +3,7 @@ import { createRouter, createWebHashHistory } from 'vue-router'
 const routes = [
   {
     path: '/',
-    redirect: '/login'
+    redirect: '/koauth/login'
   },
   {
     path: '/init',
@@ -29,6 +29,61 @@ const routes = [
     name: 'ForceChangePassword',
     component: () => import('@/view/system/security/forceChangePassword.vue'),
     meta: { title: '修改密码' }
+  },
+  {
+    path: '/koauth/login',
+    name: 'KoauthLogin',
+    meta: { title: '登录', client: true },
+    component: () => import('@/plugin/koauth/view/login.vue')
+  },
+  {
+    path: '/koauth/register',
+    name: 'KoauthRegister',
+    meta: { title: '注册', client: true },
+    component: () => import('@/plugin/koauth/view/register.vue')
+  },
+  {
+    path: '/koauth/forgot',
+    name: 'KoauthForgot',
+    meta: { title: '忘记密码', client: true },
+    component: () => import('@/plugin/koauth/view/forgot.vue')
+  },
+  {
+    path: '/koauth/reset',
+    name: 'KoauthReset',
+    meta: { title: '重置密码', client: true },
+    component: () => import('@/plugin/koauth/view/reset.vue')
+  },
+  {
+    path: '/koauth',
+    component: () => import('@/plugin/koauth/view/shell.vue'),
+    meta: { client: true },
+    children: [
+      {
+        path: 'profile',
+        name: 'KoauthProfile',
+        meta: { title: '个人资料', client: true },
+        component: () => import('@/plugin/koauth/view/profile.vue')
+      },
+      {
+        path: 'password',
+        name: 'KoauthPassword',
+        meta: { title: '修改密码', client: true },
+        component: () => import('@/plugin/koauth/view/password.vue')
+      },
+      {
+        path: 'grants',
+        name: 'KoauthMyGrants',
+        meta: { title: '应用权限', client: true },
+        component: () => import('@/plugin/koauth/view/my-grants.vue')
+      }
+    ]
+  },
+  {
+    path: '/koauth/consent',
+    name: 'KoauthConsent',
+    meta: { title: '授权', client: true },
+    component: () => import('@/plugin/koauth/view/consent.vue')
   },
   {
     path: '/:catchAll(.*)',

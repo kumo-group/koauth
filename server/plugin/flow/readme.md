@@ -21,7 +21,7 @@
 
 ## 2. 注册与启动
 
-插件通过 `init()` 自注册到 `server/utils/plugin/v2`。项目需要保留对 `server/plugin/flow` 的空导入，使 Go 链接器加载插件：
+插件通过 `init()` 自注册到 `server/pkg/plugin/v2`。项目需要保留对 `server/plugin/flow` 的空导入，使 Go 链接器加载插件：
 
 ```go
 import _ "github.com/kumo-group/koauth/plugin/flow"
