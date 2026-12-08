@@ -280,12 +280,9 @@ router.beforeEach(async (to, from) => {
     return to.matched.length ? true : { path: '/layout/404' }
   }
 
-  // 未登录跳转登录页
+  // 未登录进入 Koauth 用户登录。管理端登录只通过手动打开 /login 进入。
   return {
-    name: 'Login',
-    query: {
-      redirect: to.fullPath
-    }
+    name: 'KoauthLogin'
   }
 })
 
